@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CheckCircle2, XCircle, ChevronRight, ArrowRight, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, XCircle, ChevronRight, ArrowRight, ShieldCheck, ShoppingCart } from 'lucide-react';
 
 const questions = [
   {
@@ -77,11 +77,33 @@ export default function App() {
     setShowResult(false);
   };
 
+  const whatsappLink = `https://wa.me/5592984560239?text=${encodeURIComponent("Olá, Loja Ton Manaus. Vim do formulário e fui pré-qualificado...!")}`;
+
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4 font-sans">
-      <div className="w-full max-w-md">
-        {/* Header */}
-        <div className="flex items-center justify-center mb-8">
+    <>
+      {/* Top Banner Exclusivo para Manaus */}
+      <div className="w-full bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-500 py-3 text-center overflow-hidden relative shadow-md z-50">
+        <motion.div
+           animate={{
+              left: ["-20%", "120%"],
+           }}
+           transition={{
+              repeat: Infinity,
+              duration: 2.5,
+              ease: "linear",
+           }}
+           className="absolute top-0 bottom-0 w-24 bg-white/40 -skew-x-12 blur-[2px]"
+        />
+        <div className="flex items-center justify-center gap-2 text-yellow-900 font-extrabold text-sm md:text-base uppercase tracking-wider animate-pulse">
+          <ShoppingCart className="w-5 h-5" />
+          <span>Exclusivo para Manaus! Maquininhas a pronta entrega!</span>
+        </div>
+      </div>
+
+      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4 font-sans relative">
+        <div className="w-full max-w-md">
+          {/* Header */}
+          <div className="flex items-center justify-center mb-8 pt-4">
           <div className="w-12 h-12 bg-[#00B233] rounded-full flex items-center justify-center text-white font-bold text-2xl shadow-lg">
             T
           </div>
@@ -219,8 +241,11 @@ export default function App() {
                     </div>
                   </div>
 
-                  <button className="w-full bg-[#00B233] hover:bg-[#00992b] text-white font-bold py-4 px-6 rounded-xl transition-colors duration-200 flex items-center justify-center text-lg shadow-lg shadow-[#00B233]/30">
-                    Pedir maquininha agora
+                  <button 
+                    onClick={() => window.open(whatsappLink, "_blank")}
+                    className="w-full bg-[#00B233] hover:bg-[#00992b] text-white font-bold py-4 px-6 rounded-xl transition-colors duration-200 flex items-center justify-center text-lg shadow-lg shadow-[#00B233]/30"
+                  >
+                    Pedir maquininha no WhatsApp
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </button>
                 </>
@@ -248,12 +273,13 @@ export default function App() {
         </AnimatePresence>
         
         {/* Footer */}
-        <div className="mt-8 text-center">
+        <div className="mt-8 text-center pb-8">
           <p className="text-xs text-gray-400">
             Ambiente seguro. Seus dados estão protegidos.
           </p>
         </div>
       </div>
     </div>
+    </>
   );
 }
